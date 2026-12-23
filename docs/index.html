@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#686a32">
+<title>The Living Valley</title>
+<meta name="description" content="Walk through six miniature villages. Follow a bread van, change the weather or ride the river from the mountains to Duck Dock.">
+<meta property="og:title" content="The Living Valley">
+<meta property="og:description" content="A miniature world you can walk through, from the Cotswold lanes to the sea.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lukesbrave.github.io/living-valley/valley.jpg">
+<meta property="og:image:alt" content="A winding blue river connects six villages to the coast.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="valley.jpg" as="image">
+<script>
+  // Keep a route back if the network drops while the models are arriving.
+  window.addEventListener('error', function (event) {
+    if (event.target instanceof HTMLScriptElement) {
+      const message = document.getElementById('progress');
+      if (message) message.textContent = 'The valley could not load. Check your connection and refresh.';
+    }
+  }, true);
+</script>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="field.css?v=1.0.0">
+<script defer src="miniatures.js"></script>
+<script defer src="lightmaps.js"></script>
+<script defer src="green.js?v=1.0.0"></script>
+</head>
+<body>
+<main inert>
+<canvas id="green" tabindex="0" aria-label="Miniature Cotswold village" aria-describedby="controls"></canvas>
+<p id="controls" hidden>Press M for the valley. Tap a trade marker to follow a van or a village to fly closer, then tap its square or press F to walk. Zoom with the wheel or pinch. Drag to pan in the air or look around on foot. Right-drag, Shift-drag or twist two fingers to orbit. Walk with WASD or hold to walk forward. Shift walks faster. Q and E turn. Tap a destination or a wooden sign to follow a lane. N walks to the next village or stops. Move to take control. Press F to rise. Arrows steer on foot or change cottages in the air. Escape returns to the central green. Space starts the cottage tour. R replays construction locally. Tap a shop or van, or press T, to follow a delivery. T again or drag to leave. Press G to find a hidden corner, J to follow the river to the sea, L to change the light and V to change the weather.</p>
+<div id="atlas" role="group" aria-label="Follow a delivery"></div>
+<nav aria-label="Cottages">
+<button aria-label="Rose Cottage" aria-keyshortcuts="1"><img alt="" src="art/ring.webp"></button>
+<button aria-label="Mill House" aria-keyshortcuts="2"><img alt="" src="art/camera.webp"></button>
+<button aria-label="Poppy House" aria-keyshortcuts="3"><img alt="" src="art/swatches.webp"></button>
+<button aria-label="Orchard End" aria-keyshortcuts="4"><img alt="" src="art/notebook.webp"></button>
+</nav>
+<a role="button" id="manifest" hidden tabindex="0" aria-label="Stop following deliveries" title="Return to free movement"><i></i><span></span><small></small><b aria-hidden="true">×</b></a>
+<aside id="tools" aria-label="Explore the countryside">
+<button type="button" id="discover" aria-label="Discover a hidden corner" aria-keyshortcuts="G" title="Discover a hidden corner (G)">
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="#38605c" stroke="#402b21" stroke-width="1.2" stroke-linejoin="round">
+<path d="M2 15 6 5h4l1 10m2 0 1-10h4l4 10"/><path d="M10 9h4v5h-4z" fill="#ae6f29"/><circle cx="6" cy="15.5" r="4.7" fill="#e9b45f"/><circle cx="18" cy="15.5" r="4.7" fill="#e9b45f"/><circle cx="6" cy="15.5" r="3"/><circle cx="18" cy="15.5" r="3"/><path d="M4 15q0-1 2-1.4M16 15q0-1 2-1.4" stroke="#d7f6ff" fill="none"/></svg>
+</button>
+<button type="button" id="daylight" aria-keyshortcuts="L" aria-label="Time of day"></button>
+<button type="button" id="weather" aria-keyshortcuts="V" aria-label="Weather"></button>
+</aside>
+<button id="guide-open" type="button" title="Explore the valley and see controls" aria-label="Explore the valley and see controls" aria-haspopup="dialog" aria-controls="guide">
+  <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="#4b422e" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M2 6 9 3v17l-7 3z" fill="#cdd696"/><path d="M9 3l8 3v17l-8-3z" fill="#eac58a"/><path d="M17 6l7-3v17l-7 3z" fill="#aac9aa"/>
+    <path d="M3 17q6-9 10-3t10-5" stroke="#327e91" fill="none" stroke-width="2"/>
+    <circle cx="13" cy="13" r="2.5" fill="#ce5637"/>
+  </svg>
+</button>
+<dialog id="guide" aria-labelledby="guide-title">
+  <form method="dialog">
+    <button class="close" aria-label="Close guide" value="close" autofocus>×</button>
+    <h2 id="guide-title">The Living Valley</h2>
+    <div class="routes">
+      <button value="map">See all six villages <kbd>M</kbd></button>
+      <button value="walk"><span id="walk-label">Walk here</span> <kbd>F</kbd></button>
+      <button value="river">Follow the river to the sea <kbd>J</kbd></button>
+      <button value="bread">Ride with the baker</button>
+      <button value="market">Visit Bellwick Market</button>
+      <button value="replay">Replay the build <kbd>R</kbd></button>
+    </div>
+    <p>Drag to explore. Pinch or scroll to zoom. On foot, tap a lane or signpost, hold to walk, or use WASD.</p>
+    <p>Try the binoculars for hidden spots. The clock and weather buttons change the day.</p>
+    <a href="https://github.com/lukesbrave/living-valley" target="_blank" rel="noopener noreferrer">Source and controls on GitHub ↗</a>
+  </form>
+</dialog>
+</main>
+<section id="arrival" aria-label="The Living Valley">
+  <img src="valley.jpg" alt="The six villages seen from the sea" fetchpriority="high">
+  <div>
+    <span id="progress" role="status">Opening the valley…</span>
+    <output hidden></output>
+    <noscript><style>#progress{display:none}</style>Enable JavaScript to explore the village.</noscript>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "living-valley",
+  "version": "1.0.0",
+  "description": "A walkable miniature countryside with six villages, a working market and a river to the sea.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:lukesbrave/living-valley",
+  "homepage": "https://lukesbrave.github.io/living-valley/",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node studio/roam/build.cjs",
+    "start": "python3 -m http.server 4387 --bind 127.0.0.1 --directory docs",
+    "test": "node studio/roam/walk-check.mjs && node studio/roam/day-check.mjs",
+    "test:browser": "node village-check.cjs",
+    "bake": "node studio/roam/bake.cjs && node studio/roam/addresses.mjs",
+    "offline": "npm run build && node studio/roam/offline.cjs",
+    "test:guide": "node guide-check.cjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
+  }
+}
